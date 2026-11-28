@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Swirl Drink Lab</title>
+  <meta name="description" content="Iced matcha, cold brew milk tea, fruit teas and frappés, built your way: pick the size, sweetness, ice and toppings, then order ahead." />
+  <meta name="theme-color" content="#3f6b3a" />
+  <meta property="og:title" content="Swirl Drink Lab" />
+  <meta property="og:description" content="Five iced drinks, built your way. Turn the cup, tune it, order ahead." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2316120f'/%3E%3Cpath d='M20 40c8 6 22 2 22-6s-20-4-20-12 14-10 22-4' stroke='%23d8f06a' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-in">
+      <a class="logo" href="#top" aria-label="Swirl Drink Lab, back to top">swirl<span>drink lab</span></a>
+      <nav aria-label="Main">
+        <ul class="links">
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#visit">Visit</a></li>
+        </ul>
+      </nav>
+      <button class="btn btn-cart" id="cartBtn" aria-haspopup="dialog" aria-controls="cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 12.1a1 1 0 0 1-1 .9H8.2a1 1 0 0 1-1-.9L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span>Your order</span>
+        <b class="count" id="cartCount" aria-label="items">0</b>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -------------------------------------------------------- -->
+    <section class="hero" id="top" aria-label="Choose your drink">
+      <div class="giant" aria-hidden="true"><span id="giant">MATCHA</span></div>
+      <div class="stage" id="stage"></div>
+      <div class="fallback" id="fallback" hidden aria-hidden="true">
+        <svg viewBox="0 0 200 300"><path class="fb-cup" d="M40 60h120l-14 220H54Z"/><path class="fb-liq" d="M47 110h106l-10 162H57Z"/><path class="fb-lid" d="M36 60a64 40 0 0 1 128 0Z"/><rect class="fb-straw" x="104" y="0" width="12" height="150" rx="6" transform="rotate(8 110 75)"/></svg>
+      </div>
+
+      <div class="wrap hero-grid">
+        <div class="copy">
+          <h1 class="eyebrow"><span id="index">01 / 05</span> · Iced drinks, made to order</h1>
+          <p class="name" id="name">Matcha Cloud</p>
+          <p class="kind" id="kind">Iced matcha latte</p>
+          <p class="line" id="line"></p>
+          <ul class="notes" id="notes" aria-label="What's in it"></ul>
+          <div class="buy">
+            <p class="price"><span class="sr">Price </span><output id="price" aria-live="polite">$6.25</output></p>
+            <button class="btn btn-solid" id="add">Add to order</button>
+            <button class="btn btn-ghost only-m" id="openCustom" aria-controls="custom" aria-expanded="false">Customise</button>
+          </div>
+        </div>
+
+        <form class="custom" id="custom" aria-label="Customise your drink">
+          <div class="custom-head">
+            <h2>Make it yours</h2>
+            <button type="button" class="x only-m" id="closeCustom" aria-label="Close customiser">×</button>
+          </div>
+          <fieldset>
+            <legend>Size</legend>
+            <div class="seg" id="sizes"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Sweetness</legend>
+            <div class="seg" id="sweet"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Ice</legend>
+            <div class="seg" id="ice"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Toppings</legend>
+            <div class="tops" id="tops"></div>
+          </fieldset>
+          <div class="custom-foot">
+            <span>Your cup</span>
+            <output id="price2">$6.25</output>
+          </div>
+          <button type="button" class="btn btn-solid only-m wide" id="addSheet">Add to order</button>
+        </form>
+      </div>
+
+      <div class="wrap switcher" role="group" aria-label="Flavours">
+        <button class="arrow" id="prev" aria-label="Previous flavour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="swatches" id="swatches"></div>
+        <button class="arrow" id="next" aria-label="Next flavour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <p class="hint" aria-hidden="true">Drag the cup to turn it</p>
+      </div>
+    </section>
+
+    <!-- MARQUEE ------------------------------------------------------ -->
+    <section class="band" aria-label="All flavours">
+      <div class="marquee" id="marquee"><div class="track" id="track"></div></div>
+      <button class="pause" id="pause" aria-pressed="false" aria-label="Pause the moving flavour names">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+      </button>
+    </section>
+
+    <!-- MENU --------------------------------------------------------- -->
+    <section class="menu" id="menu">
+      <div class="wrap">
+        <div class="head">
+          <h2>The menu</h2>
+          <p>Five drinks, each one a medium to start. Tap a cup to change its size, sweetness, ice and toppings up top.</p>
+        </div>
+        <ul class="cards" id="cards"></ul>
+      </div>
+    </section>
+
+    <!-- HOW ---------------------------------------------------------- -->
+    <section class="how" id="how">
+      <div class="wrap">
+        <h2>How your cup is built</h2>
+        <ol class="steps">
+          <li>
+            <span class="num">01</span>
+            <h3>Pick a base</h3>
+            <p>Matcha, cold brew, fruit tea, a frappé or fresh strawberry milk. Each one is poured to order, never batched.</p>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <h3>Tune the sweetness and ice</h3>
+            <p>Four sweetness levels from none to full, and three ice levels. Less ice means more drink in the cup.</p>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <h3>Top it off</h3>
+            <p>Brown sugar pearls, cream foam or lychee jelly. Add one, two or all three and watch the cup change above.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CLOSE -------------------------------------------------------- -->
+    <section class="close" id="visit">
+      <div class="wrap close-in">
+        <p class="close-word" aria-hidden="true">THIRSTY?</p>
+        <h2>Order ahead and skip the line</h2>
+        <p class="close-line">Build your cup, send the order, and pick it up at the counter.</p>
+        <dl class="hours">
+          <div><dt>Mon – Thu</dt><dd data-assumed>10:00 – 22:00</dd></div>
+          <div><dt>Fri – Sat</dt><dd data-assumed>10:00 – 00:00</dd></div>
+          <div><dt>Sun</dt><dd data-assumed>12:00 – 22:00</dd></div>
+        </dl>
+        <a class="btn btn-solid" href="#top">Start your order</a>
+        <div class="close-cups" id="closeCups" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span class="logo small">swirl<span>drink lab</span></span>
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#visit">Hours</a></li>
+      </ul>
+      <p>© <span id="year">2026</span> Swirl Drink Lab</p>
+    </div>
+  </footer>
+
+  <!-- CART ----------------------------------------------------------- -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <div class="cart-head">
+      <h2 id="cartTitle">Your order</h2>
+      <button class="x" id="closeCart" aria-label="Close order">×</button>
+    </div>
+    <ul class="items" id="items"></ul>
+    <p class="empty" id="empty">Nothing here yet. Pick a drink and press Add to order.</p>
+    <form class="checkout" id="checkout" novalidate>
+      <div class="total"><span>Total</span><output id="total">$0.00</output></div>
+      <label for="who">Name for the cup</label>
+      <input id="who" name="who" autocomplete="given-name" required />
+      <p class="err" id="whoErr" hidden>Add a name so we can call your order.</p>
+      <label for="when">Pick-up time</label>
+      <select id="when" name="when"></select>
+      <button class="btn btn-solid wide" type="submit">Send order on WhatsApp</button>
+    </form>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
